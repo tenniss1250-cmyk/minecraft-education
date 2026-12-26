@@ -6,8 +6,6 @@
         "device": "*"
     },
     "files": [
-        "002.md",
-        "002-star.md",
         "002-cloud-01.md",
         "002-cloud-02.md",
         "002-cloud-03.md",
