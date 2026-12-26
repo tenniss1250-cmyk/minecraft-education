@@ -1,0 +1,12 @@
+{
+    "name": "minecraft-education",
+    "version": "0.1.0",
+    "description": "Minecraft Education のブロック教材",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "002.md"
+    ],
+    "preferredEditor": "blocksprj"
+}
