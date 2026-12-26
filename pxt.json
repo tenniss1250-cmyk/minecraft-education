@@ -7,7 +7,15 @@
     },
     "files": [
         "002.md",
-        "002-star.md"
+        "002-star.md",
+        "002-cloud-01.md",
+        "002-cloud-02.md",
+        "002-cloud-03.md",
+        "002-cloud-04.md",
+        "002-cloud-05.md",
+        "002-cloud-06.md",
+        "002-cloud-07.md",
+        "002-cloud.md"
     ],
     "preferredEditor": "blocksprj"
 }
