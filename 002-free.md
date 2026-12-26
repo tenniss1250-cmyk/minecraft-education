@@ -9,7 +9,7 @@
 すきな ブロックを つなげて、  
 **じぶんだけの まほう** を つくろう。
 
-**m** … ひかりと ともだち  
+**run** … ひかりと ともだち  
 **sora** … そらを とぶ
 
 なまえも、ブロックも、どうぶつも かえてみよう！
@@ -18,7 +18,7 @@
 **▶** → **T** → じゅもんの なまえ → **Enter**
 
 ```ghost
-player.onChat("m", function () {
+player.onChat("run", function () {
     blocks.place(GLOWSTONE, pos(0, 0, 4))
     mobs.spawn(mobs.animal(CHICKEN), pos(0, 0, 4))
     mobs.applyEffect(LEVITATION, mobs.target(LOCAL_PLAYER), 5, 3)
@@ -29,7 +29,7 @@ player.onChat("m", function () {
 ```
 
 ```template
-player.onChat("m", function () {
+player.onChat("run", function () {
     blocks.place(GLOWSTONE, pos(0, 0, 4))
     mobs.spawn(mobs.animal(CHICKEN), pos(0, 0, 4))
 })
