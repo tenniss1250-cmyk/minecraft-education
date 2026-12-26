@@ -19,8 +19,8 @@
 
 ```ghost
 player.onChat("run", function () {
-    blocks.place(GLOWSTONE, pos(0, 0, 4))
-    mobs.spawn(mobs.animal(CHICKEN), pos(0, 0, 4))
+    blocks.oku(GckBlock.Glowstone, pos(0, 0, 4))
+    mobs.yobu(GckAnimal.Chicken, pos(0, 0, 4))
     mobs.applyEffect(LEVITATION, mobs.target(LOCAL_PLAYER), 5, 3)
     gameplay.title(mobs.target(LOCAL_PLAYER), "まほう！", "")
     gameplay.setWeather(RAIN)
@@ -30,10 +30,81 @@ player.onChat("run", function () {
 
 ```template
 player.onChat("run", function () {
-    blocks.place(GLOWSTONE, pos(0, 0, 4))
-    mobs.spawn(mobs.animal(CHICKEN), pos(0, 0, 4))
+    blocks.oku(GckBlock.Glowstone, pos(0, 0, 4))
+    mobs.yobu(GckAnimal.Chicken, pos(0, 0, 4))
 })
 player.onChat("sora", function () {
     mobs.applyEffect(LEVITATION, mobs.target(LOCAL_PLAYER), 10, 3)
 })
+```
+
+```customts
+enum GckBlock {
+    //% block="ひかる ブロック" jres=Block.Glowstone
+    Glowstone = 89,
+    //% block="かぼちゃ" jres=Block.Pumpkin
+    Pumpkin = 86,
+    //% block="こおり" jres=Block.Ice
+    Ice = 79,
+    //% block="ケーキ" jres=Block.Cake
+    Cake = 92,
+    //% block="ほんだな" jres=Block.Bookshelf
+    Bookshelf = 47,
+    //% block="ガラス" jres=Block.Glass
+    Glass = 20,
+    //% block="ダイヤ" jres=Block.DiamondBlock
+    DiamondBlock = 57,
+    //% block="きん" jres=Block.GoldBlock
+    GoldBlock = 41,
+    //% block="スライム" jres=Block.SlimeBlock
+    SlimeBlock = 165,
+    //% block="はちみつ" jres=Block.HoneyBlock
+    HoneyBlock = 731,
+    //% block="あかい ようもう" jres=Block.RedWool
+    RedWool = 917539,
+    //% block="あおい ようもう" jres=Block.BlueWool
+    BlueWool = 720931,
+}
+namespace blocks {
+    //% blockId=gck_oku block="%mono を %basho に おく" weight=1000
+    //% mono.fieldEditor="gridpicker" mono.fieldOptions.columns=4 mono.fieldOptions.width=280 mono.fieldOptions.tooltips=true
+    //% basho.shadow=minecraftCreatePosition
+    export function oku(mono: GckBlock, basho: Position): void {
+        blocks.place(mono, basho)
+    }
+}
+enum GckAnimal {
+    //% block="にわとり" jres=AnimalMob.Chicken
+    Chicken = 10,
+    //% block="ぶた" jres=AnimalMob.Pig
+    Pig = 12,
+    //% block="うし" jres=AnimalMob.Cow
+    Cow = 11,
+    //% block="ひつじ" jres=AnimalMob.Sheep
+    Sheep = 13,
+    //% block="うさぎ" jres=AnimalMob.Rabbit
+    Rabbit = 18,
+    //% block="ねこ" jres=AnimalMob.Cat
+    Cat = 75,
+    //% block="おおかみ" jres=AnimalMob.Wolf
+    Wolf = 14,
+    //% block="きつね" jres=AnimalMob.Fox
+    Fox = 121,
+    //% block="パンダ" jres=AnimalMob.Panda
+    Panda = 113,
+    //% block="うま" jres=AnimalMob.Horse
+    Horse = 23,
+    //% block="オウム" jres=AnimalMob.Parrot
+    Parrot = 30,
+    //% block="はち" jres=AnimalMob.Bee
+    Bee = 122,
+}
+namespace mobs {
+    //% blockId=gck_yobu block="%tomo を %basho に よぶ" weight=1000
+    //% tomo.fieldEditor="gridpicker" tomo.fieldOptions.columns=4 tomo.fieldOptions.width=280 tomo.fieldOptions.tooltips=true
+    //% basho.shadow=minecraftCreatePosition
+    export function yobu(tomo: GckAnimal, basho: Position): void {
+        mobs.spawn(tomo, basho)
+    }
+}
 ```
